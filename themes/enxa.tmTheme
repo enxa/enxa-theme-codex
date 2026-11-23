@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+  <key>name</key><string>Enxa Dark</string>
+  <key>settings</key>
+  <array>
+    <!-- Code defaults; the terminal owns ordinary reply text and window background. -->
+    <dict>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#DCE5F1</string>
+        <key>background</key><string>#12171E</string>
+      </dict>
+    </dict>
+
+    <!-- Shared UI accent: only controls which consult codex.accent. -->
+    <dict>
+      <key>name</key><string>Codex UI accent</string>
+      <key>scope</key><string>codex.accent</string>
+      <key>settings</key><dict><key>foreground</key><string>#65DCC8</string></dict>
+    </dict>
+
+    <!-- Code highlighting. The exact token scopes depend on the language grammar. -->
+    <dict>
+      <key>name</key><string>Comments</string>
+      <key>scope</key><string>comment, punctuation.definition.comment</string>
+      <key>settings</key><dict><key>foreground</key><string>#7F8D9E</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Strings</string>
+      <key>scope</key><string>string, punctuation.definition.string</string>
+      <key>settings</key><dict><key>foreground</key><string>#92D3A2</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Keywords</string>
+      <key>scope</key><string>keyword, storage</string>
+      <key>settings</key><dict><key>foreground</key><string>#C7A0FF</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Numbers and constants</string>
+      <key>scope</key><string>constant, constant.numeric</string>
+      <key>settings</key><dict><key>foreground</key><string>#FFBA82</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Functions</string>
+      <key>scope</key><string>entity.name.function, support.function</string>
+      <key>settings</key><dict><key>foreground</key><string>#86BBFF</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Types and classes</string>
+      <key>scope</key><string>entity.name.type, entity.name.class, support.type, support.class</string>
+      <key>settings</key><dict><key>foreground</key><string>#FFD18A</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Variables</string>
+      <key>scope</key><string>variable</string>
+      <key>settings</key><dict><key>foreground</key><string>#DCE5F1</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Punctuation</string>
+      <key>scope</key><string>punctuation</string>
+      <key>settings</key><dict><key>foreground</key><string>#ADBCCD</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Operators</string>
+      <key>scope</key><string>keyword.operator</string>
+      <key>settings</key><dict><key>foreground</key><string>#76D5CA</string></dict>
+    </dict>
+
+    <!-- AI reply Markdown: these scopes are queried by Codex 0.171.0. -->
+    <dict>
+      <key>name</key><string>Heading fallback</string>
+      <key>scope</key><string>markup.heading.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#8BC4FF</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>H1</string>
+      <key>scope</key><string>markup.heading.1.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#8BC4FF</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>H2</string>
+      <key>scope</key><string>markup.heading.2.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#65DCC8</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>H3</string>
+      <key>scope</key><string>markup.heading.3.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#D4B0FF</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>H4</string>
+      <key>scope</key><string>markup.heading.4.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#FFD18A</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>H5</string>
+      <key>scope</key><string>markup.heading.5.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#FFABC5</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>H6</string>
+      <key>scope</key><string>markup.heading.6.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#A8B8CB</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Bold reply text</string>
+      <key>scope</key><string>markup.bold.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#FFD18A</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Italic reply text</string>
+      <key>scope</key><string>markup.italic.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#D4B0FF</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Inline code</string>
+      <key>scope</key><string>markup.inline.raw.string.markdown, markup.raw.inline.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#FFBA82</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Links</string>
+      <key>scope</key><string>markup.underline.link.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#86BBFF</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Block quotes</string>
+      <key>scope</key><string>markup.quote.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#92D3A2</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Ordered list markers</string>
+      <key>scope</key><string>markup.list.numbered.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#65DCC8</string></dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Unordered list markers</string>
+      <key>scope</key><string>markup.list.unnumbered.markdown, markup.list.bullet.markdown</string>
+      <key>settings</key><dict><key>foreground</key><string>#D4B0FF</string></dict>
+    </dict>
+
+    <!-- Diff row backgrounds. Token foregrounds may still use code syntax colors. -->
+    <dict>
+      <key>name</key><string>Diff additions</string>
+      <key>scope</key><string>markup.inserted, diff.inserted</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#92D3A2</string>
+        <key>background</key><string>#19382B</string>
+      </dict>
+    </dict>
+    <dict>
+      <key>name</key><string>Diff deletions</string>
+      <key>scope</key><string>markup.deleted, diff.deleted</string>
+      <key>settings</key><dict>
+        <key>foreground</key><string>#FF9B9B</string>
+        <key>background</key><string>#43242D</string>
+      </dict>
+    </dict>
+  </array>
+</dict>
+</plist>

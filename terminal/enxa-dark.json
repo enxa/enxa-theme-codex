@@ -1,0 +1,23 @@
+{
+  "name": "Enxa Dark",
+  "background": "#12171E",
+  "foreground": "#DCE5F1",
+  "cursorColor": "#65DCC8",
+  "selectionBackground": "#314B65",
+  "black": "#12171E",
+  "red": "#EE8F96",
+  "green": "#92D3A2",
+  "yellow": "#EBC080",
+  "blue": "#86BBFF",
+  "purple": "#C7A0FF",
+  "cyan": "#65DCC8",
+  "white": "#C1CCD9",
+  "brightBlack": "#7F8D9E",
+  "brightRed": "#FFABC5",
+  "brightGreen": "#B3E3BE",
+  "brightYellow": "#FFD18A",
+  "brightBlue": "#8BC4FF",
+  "brightPurple": "#D4B0FF",
+  "brightCyan": "#90E8DA",
+  "brightWhite": "#EFF5FC"
+}
