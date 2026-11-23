@@ -6,7 +6,48 @@
 
 - `themes/enxa.tmTheme`：Codex 主题，修改各项 `foreground` / `background` 的十六进制颜色即可。
 - `terminal/enxa-dark.json`：Windows Terminal 的单个配色对象，不是完整的终端 settings.json。
-- `PREVIEW.md`：标题、正文、代码、列表等测试样例。
+- `PREVIEW.md`：标题、正文、代码、列表等测试样例，包含 JSON 九层、HTML/CSS、正则与转义。
+- `scripts/import_xaidozy_theme.py`：把 xaidozy 的代码规则转换到本主题，不负责安装或修改全局配置。
+- `tests/test_theme_import.py`：转换器的自动化测试。
+
+## 代码颜色来源与粒度
+
+当前版本是组合主题：**代码高亮采用本机已安装的 xaidozy theme，AI 回复 Markdown、Diff 与 UI 强调色保留 Enxa 原有方案**。主题文件名和内部名称仍是 `enxa.tmTheme` / `Enxa Dark`。
+
+来源是 `xaidozy.xaidozy-pack` **0.0.11** 的 `themes/xaidozy theme-color-theme.json`。整个源主题有 110 个 VS Code UI 颜色字段、60 组 tokenColors 规则和 126 个 scope 选择器。UI 字段没有迁入。
+
+| 范围 | 原 Enxa | 本次导入后 |
+| --- | --- | --- |
+| 代码规则组 | 9 | 36 |
+| 代码 scope 选择器条目 | 17 | 85 |
+| 通用分类 | 注释、字符串、关键字、常量、函数、类型、变量、标点、运算符 | 保留源主题的分类和覆盖顺序 |
+| 进一步细分 | 没有专用规则 | 参数、块内变量、内置变量、调用、JS 方法/构造器、HTML/CSS、正则、转义等 |
+| JSON 键 | 没有独立分层规则 | Level 0–8，共九级的祖先 scope 规则 |
+| 字体样式 | 没有单独设置 | 保留粗体，其他样式按 Codex 0.171.0 的代码渲染限制省略 |
+
+规则条目数不是独立颜色数量，也不是保证能命中的语法数量。选择器可以包含祖先上下文；不同语言以及 VS Code 和 Codex 的语法分析器可能给出不同的 scope 栈。
+
+### 迁移边界
+
+- 代码默认前景色跟随源主题的 `editor.foreground`：`#00FF00`；这不是普通 AI 回复正文的颜色。
+- 代码规则中短 HEX 值展开为六位 HEX，例如 `#5ff` 展开为 `#55FFFF`，颜色本身不改变。
+- 原规则顺序、重复选择器和 JSON 祖先链保留，以免改变源主题覆盖关系。
+- 源主题启用了 `semanticHighlighting`，但没有单独的 `semanticTokenColors`；Codex 不运行 VS Code 的语言服务器语义高亮，因此不能保证逐字复刻编辑器的最终效果。
+- 原主题的 Markdown/Diff/gutter 规则不导入，避免覆盖 Enxa 的 AI 回复与变更视图颜色。
+- `*url*`、`*link*`、`*uri*` 这类通配选择器不迁移；不把它们当作可直接在 Codex 命中的规则。
+- Codex 0.171.0 的代码高亮保留粗体，过滤斜体和下划线；源主题的删除线也没有迁移。Markdown 自身的斜体不受本次处理影响。
+- 背景、`codex.accent`、六级标题、行内代码、粗体/斜体正文、链接、引用、列表及 Diff 配色均保留原值。Windows Terminal 的 JSON 文件也未修改，在 VS Code 集成终端中不需要使用它。
+
+### 重新转换与检查（可选）
+
+这里只是维护源码的工具，不是使用主题的必需步骤。今后更新源主题后，可手动重新转换；请先备份自己对代码规则的修改，因为转换会替换整个代码规则段。
+
+```powershell
+python -B scripts/import_xaidozy_theme.py --source 'C:\Users\xaido\.vscode\extensions\xaidozy.xaidozy-pack-0.0.11\themes\xaidozy theme-color-theme.json'
+python -B -m unittest discover -s tests -v
+```
+
+转换后仍需按下文复制安装并重启 Codex；本工具不自动安装，不改 VS Code、Windows Terminal 或用户的 Codex 配置。
 
 ## 一、先安装 Codex 主题
 
@@ -71,12 +112,12 @@ Windows 使用 `codex.cmd` 可以避免 npm 的 `codex.ps1` 启动脚本被 Powe
 | 有序列表标记 | `markup.list.numbered.markdown` | `#65DCC8` |
 | 无序列表标记 | `markup.list.unnumbered.markdown` | `#D4B0FF` |
 | 部分 UI 强调色 | `codex.accent` | `#65DCC8` |
-| 注释 | `comment` | `#7F8D9E` |
-| 字符串 | `string` | `#92D3A2` |
-| 关键字 | `keyword, storage` | `#C7A0FF` |
-| 数字/常量 | `constant, constant.numeric` | `#FFBA82` |
-| 函数 | `entity.name.function, support.function` | `#86BBFF` |
-| 类型 | `entity.name.type, support.type` 等 | `#FFD18A` |
+| 注释 | `comment` | `#FFFF55` |
+| 字符串 | `string` | `#55FFFF` |
+| 通用关键字／存储修饰符 | `keyword, storage.type, storage.modifier` | `#00AAAA`；控制关键字另用白色粗体 |
+| 数字／语言常量／参数 | `constant.numeric, constant.language, variable.parameter` 等 | `#FF5555` |
+| 函数 | `entity.name.function, support.function` 等 | `#55FFFF`，粗体 |
+| 类型 | `entity.name` / `support.type` 等 | 名称通用规则 `#FFAA00`；support.type 特例 `#FFFF55` |
 | Diff 新增行底色 | `markup.inserted` 的 `background` | `#19382B` |
 | Diff 删除行底色 | `markup.deleted` 的 `background` | `#43242D` |
 
@@ -98,7 +139,7 @@ Windows 使用 `codex.cmd` 可以避免 npm 的 `codex.ps1` 启动脚本被 Powe
 
 1. 先确定深色或浅色。本模板是深色，不要直接搭配白色终端背景。
 2. 先定背景、正文、强调色，再定六级标题、链接和代码颜色。
-3. 同时修改主题和终端配色中需要一致的颜色。它们不会自动同步。
+3. 如果使用配套终端颜色，它与代码配色不会自动同步；VS Code 用户可保留自己的终端配色。
 4. 一次只调整少数颜色，避免多个语义项目全部变成相同颜色。
 5. 修改本项目里的主题后，重新运行复制命令，再重启 Codex。不要假定编辑文件后当前会话自动热重载。
 6. 在 Codex 中输入：
@@ -129,4 +170,4 @@ Windows 使用 `codex.cmd` 可以避免 npm 的 `codex.ps1` 启动脚本被 Powe
 - [0.171.0 自定义主题加载和 Diff scope](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/render/highlight.rs)
 - [0.171.0 界面强调色](https://github.com/openai/codex/blob/rust-v0.171.0/codex-rs/tui/src/style.rs#L137-L151)
 
-当前已核对上述官方实现，并可对模板做 XML/JSON 结构检查；尚未在你的交互式 Codex CLI 窗口中完成实际加载与视觉验收。
+当前已核对上述官方实现，并通过转换器单元测试、XML 结构和源规则对应关系检查；尚未在你的交互式 Codex CLI 窗口中完成实际加载与视觉验收。
