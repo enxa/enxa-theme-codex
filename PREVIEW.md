@@ -2,6 +2,8 @@
 
 普通回复正文，颜色来自终端 foreground，而不是主题文件的全局 foreground。
 
+本文件标注的是配置基色，不是最终像素保证；浅色背景下的对比度调整、终端色深和 DIM 可能改变显示。Windows Terminal 选用 Enxa Dark 时默认正文为 #FFFFFF，选用 Enxa Light 时为 #111111；VS Code 集成终端仍用自己的默认正文色。
+
 ## 二级标题：橙色 #FFAA00
 
 ### 三级标题：绿色 #00AA00
@@ -12,7 +14,7 @@
 
 ###### 六级标题：亮紫红色 #FF55FF
 
-**粗体强调：红色 #FF5555**，*斜体强调：蓝色 #5555FF*，~~删除线：沿用上下文颜色~~。
+**Markdown 粗体正文：红色 #FF5555**，*Markdown 斜体正文：蓝色 #5555FF*，~~删除线：沿用上下文颜色~~。
 
 行内代码：`codex.cmd -c 'tui.theme="enxa"'`。
 
@@ -30,6 +32,8 @@
 - 第二项。
 
 ## Python 代码
+
+代码注释基色为 #FFFF55；代码默认前景为 #00FF00，字符串基色为 #55FFFF。具体 token 还可能匹配更细规则，代码块颜色与普通正文、行内代码是不同入口。
 
 ```python
 # 注释应是亮黄色（xaidozy）
@@ -70,7 +74,7 @@ async function greet(name, count = 3) {
 +const theme = "enxa";
 ```
 
-注意：这个 diff 代码块可测试 diff 语法高亮，但不能替代 Codex 实际文件变更视图的底色测试。
+Diff additions 的前景／背景为 #AAFFAA／#005500，Diff deletions 为 #FFAAAA／#550000。这个 diff 代码块可测试 Diff 语法高亮，但不能替代 Codex 实际文件变更视图的底色测试。
 
 ## 表格
 
@@ -80,7 +84,9 @@ async function greet(name, count = 3) {
 | --- | --- |
 | 标题颜色 | 来自主题 Markdown scopes |
 | 普通正文与背景 | 来自终端配色 |
-| 部分 UI 强调色 | 来自 codex.accent |
+| 界面强调色（此表不直接演示） | 来自 codex.accent，基色 #FB7299 |
+
+Codex 界面强调色 #FB7299 只由读取该入口的真实控件使用，不能用普通 Markdown 粗体或本表模拟。状态栏模式／权限的基色为 #FFFF55，模型与表头为 #55FFFF；状态栏需看实际底部 UI，不是这四张 Markdown 表格。
 
 ## xaidozy 精细规则测试
 
@@ -124,7 +130,7 @@ greeter.greet(3);
 
 ### JSON 键 Level 0–8（九级）
 
-依次期望的源规则颜色为：紫、金、橙、粉红、棕、蓝、浅红、紫、浅绿。若未呈现分层，应先检查 Codex 的 JSON 语法 scope 是否符合这些祖先链，而不是假定 XML 丢失了规则。
+依次期望的源规则基色为：Level 0 `#C792EA`、Level 1 `#FFCB6B`、Level 2 `#F78C6C`、Level 3 `#FF5370`、Level 4 `#C17E70`、Level 5 `#82AAFF`、Level 6 `#F07178`、Level 7 `#C792EA`、Level 8 `#C3E88D`。若未呈现分层，应先检查 Codex 的 JSON 语法 scope 是否符合这些祖先链，而不是假定 XML 丢失了规则。
 
 ```json
 {
