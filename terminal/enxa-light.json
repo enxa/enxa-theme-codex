@@ -1,0 +1,23 @@
+{
+  "name": "Enxa Light",
+  "background": "#FFFFFF",
+  "foreground": "#111111",
+  "cursorColor": "#FF5555",
+  "selectionBackground": "#4C4E51",
+  "black": "#333333",
+  "red": "#D10F1B",
+  "green": "#54C600",
+  "yellow": "#FBCC30",
+  "blue": "#3A6FF4",
+  "purple": "#8C6BC8",
+  "cyan": "#56ADBC",
+  "white": "#E3E3DD",
+  "brightBlack": "#666666",
+  "brightRed": "#F92672",
+  "brightGreen": "#A6E22E",
+  "brightYellow": "#E2E22E",
+  "brightBlue": "#819AFF",
+  "brightPurple": "#AE81FF",
+  "brightCyan": "#66D9EF",
+  "brightWhite": "#F8F8F2"
+}
