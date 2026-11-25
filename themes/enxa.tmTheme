@@ -121,7 +121,7 @@
       <key>name</key><string>Xaidozy: String, Symbols, Inherited Class, Markup Heading</string>
       <key>scope</key><string>string, constant.other.symbol, constant.other.key, entity.other.inherited-class, meta.group.braces.curly constant.other.object.key.js string.unquoted.label.js</string>
       <key>settings</key><dict>
-        <key>foreground</key><string>#55FFFF</string>
+        <key>foreground</key><string>#FFAA00</string>
         <key>fontStyle</key><string></string>
       </dict>
     </dict>

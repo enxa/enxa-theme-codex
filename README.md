@@ -160,7 +160,7 @@ Codex 界面强调色：**`#FB7299`**，规则名称 Codex UI accent，scope 为
 C:\Users\xaido\.vscode\extensions\xaidozy.xaidozy-pack-0.0.11\themes\xaidozy theme-color-theme.json
 ```
 
-源主题有 60 组 `tokenColors`、126 个 scope 条目。本主题包含对应的 **36 组代码规则、85 个选择器条目**，范围限于代码语法高亮。
+源主题有 61 组 `tokenColors`、126 个 scope 条目。本主题包含对应的 **36 组代码规则、85 个选择器条目**，范围限于代码语法高亮。
 
 代码规则的名称、顺序、选择器、标准化前景色和可保留字体样式与源主题对应。VS Code 的 UI、Markdown 和普通正文颜色不属于这部分规则。
 
@@ -187,7 +187,7 @@ C:\Users\xaido\.vscode\extensions\xaidozy.xaidozy-pack-0.0.11\themes\xaidozy the
 | `Block Level Variables` | `#55FF55` | 粗体 |
 | `Other Variable, String Link` | `#5555FF` | 常规 |
 | `Number, Constant, Function Argument, Tag Attribute, Embedded` | `#FF5555` | 常规 |
-| `String, Symbols, Inherited Class, Markup Heading` | `#55FFFF` | 常规 |
+| `String, Symbols, Inherited Class, Markup Heading` | `#FFAA00` | 常规 |
 | `Class, Support` | `#FFAA00` | 粗体 |
 | `Entity Types` | `#FFFF55` | 粗体 |
 | `CSS Class and Support` | `#FFAA00` | 常规 |

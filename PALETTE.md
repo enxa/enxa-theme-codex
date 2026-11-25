@@ -138,6 +138,8 @@ Windows Terminal 必须在 schemes 中加入对象并在 profile 中选用名称
 
 代码高亮来自 xaidozy theme 0.0.11，包含 36 组规则和 85 个选择器条目。规则名称、顺序、选择器、标准化前景色和可保留字体样式与源主题对应；代码默认前景为 `#00FF00`。
 
+普通字符串的基色为 `#FFAA00`，对应 `Xaidozy: String, Symbols, Inherited Class, Markup Heading` 规则。该规则也覆盖符号常量、部分键名和继承类名；正则表达式、字符串占位符和链接字符串仍使用各自更具体的规则。
+
 - 短 HEX 展开为大写六位 RGB；JSON 键使用 Level 0–8 共九级祖先 scope 规则。
 - Markdown、Diff、Git gutter 和 URL 通配选择器不属于代码规则；正常 AI 正文和界面配色由独立规则或终端设置控制。
 - Codex 0.171.0 的代码高亮保留粗体，不采用主题斜体、下划线或删除线。
