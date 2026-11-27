@@ -99,7 +99,7 @@ Windows 的 `codex.cmd` 可以避免 npm 的 `codex.ps1` 被 PowerShell 执行�
 | 四级标题 | `H4` | `#00AAAA` |
 | 五级标题 | `H5` | `#5555FF` |
 | 六级标题 | `H6` | `#FF55FF` |
-| 粗体正文 | `Bold reply text` | `#FF5555` |
+| 粗体正文 | `Bold reply text` | `#00AA00` |
 | 斜体正文 | `Italic reply text` | `#5555FF` |
 | 行内代码 | `Inline code` | `#55FF55` |
 | 链接文字 | `Links` | `#00AAAA` |
