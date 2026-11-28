@@ -1,7 +1,7 @@
 {
   "name": "Enxa Dark",
-  "background": "#111111",
-  "foreground": "#FFFFFF",
+  "background": "#181818",
+  "foreground": "#E6E6E6",
   "cursorColor": "#FF5555",
   "selectionBackground": "#4C4E51",
   "black": "#333333",

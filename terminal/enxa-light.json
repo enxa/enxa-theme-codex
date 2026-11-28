@@ -1,7 +1,7 @@
 {
   "name": "Enxa Light",
-  "background": "#FFFFFF",
-  "foreground": "#111111",
+  "background": "#E6E6E6",
+  "foreground": "#181818",
   "cursorColor": "#FF5555",
   "selectionBackground": "#4C4E51",
   "black": "#333333",
